@@ -9,6 +9,8 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
 [![Zero Dependencies](https://img.shields.io/badge/Zero-Dependencies-144935?style=for-the-badge)](https://github.com/GioBrendo/craps)
 
+### 🌐 [Acessar o Guia Interativo Online](https://giobrendo.github.io/craps/)
+
 </div>
 
 ---
