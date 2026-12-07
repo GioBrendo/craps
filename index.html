@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia: como jogar Craps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="Navegação principal">
+  <div class="topbar-inner">
+    <a href="#topo" class="brand">
+      <span class="brand-die" aria-hidden="true"></span>
+      <span>Craps</span>
+    </a>
+    <div class="toc" aria-label="Seções do guia">
+      <a href="#o-que-e">O que é</a>
+      <a href="#rodada">A rodada</a>
+      <a href="#basicas">Apostas básicas</a>
+      <a href="#outras">Outras apostas</a>
+      <a href="#probabilidades">Probabilidades</a>
+      <a href="#estrategia">Estratégia</a>
+      <a href="#glossario">Glossário</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-kicker">Guia interativo</p>
+      <h1>Como jogar Craps</h1>
+      <p class="lead">Um jogo de dois dados em que quase tudo gira em torno do 7. Aprenda a rodada, as apostas que valem a pena e as que é melhor evitar.</p>
+      <div class="hero-actions">
+        <a href="#rodada" class="btn-ghost">Entender a rodada</a>
+        <a href="#basicas" class="btn-ghost">Melhores apostas</a>
+      </div>
+    </div>
+
+    <section class="sim" id="simulador" aria-labelledby="sim-title">
+      <div class="sim-head">
+        <div>
+          <h2 id="sim-title" class="sim-title">Treine uma rodada</h2>
+          <p class="sim-hint">Você aposta na Pass Line. Lance os dados e veja o que acontece.</p>
+        </div>
+        <div class="puck-row" aria-live="polite">
+          <span class="puck" id="puck">OFF</span>
+          <span class="phase-label" id="phase">Come-out roll</span>
+        </div>
+      </div>
+
+      <ol class="numbers" aria-label="Números de point na mesa">
+        <li data-n="4"><span>4</span></li>
+        <li data-n="5"><span>5</span></li>
+        <li data-n="6"><span>6</span></li>
+        <li data-n="8"><span>8</span></li>
+        <li data-n="9"><span>9</span></li>
+        <li data-n="10"><span>10</span></li>
+      </ol>
+
+      <div class="dice-arena" id="dice-arena">
+        <div class="dice" aria-hidden="true">
+          <div class="die-scene">
+            <div class="die" id="die1" data-v="3"></div>
+            <div class="die-shadow"></div>
+          </div>
+          <div class="die-scene">
+            <div class="die" id="die2" data-v="4"></div>
+            <div class="die-shadow"></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="roll" id="roll">
+        <span class="roll-text">Lançar os dados</span>
+      </button>
+
+      <p class="result" id="result" aria-live="polite">Aposte na Pass Line e faça a come-out roll.</p>
+
+      <div class="sim-footer">
+        <dl class="tally">
+          <div><dt>Pass Line ganhou</dt><dd id="wins">0</dd></div>
+          <div><dt>Pass Line perdeu</dt><dd id="losses">0</dd></div>
+        </dl>
+        <ol class="history" id="history" aria-label="Últimos lançamentos"></ol>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+
+<section id="o-que-e" data-reveal>
+  <h2>O que é craps</h2>
+  <p>Craps é um jogo de dados de cassino. Um jogador, o <strong>shooter</strong>, lança dois dados e todos na mesa apostam no resultado. Você aposta contra a casa, não contra os outros jogadores.</p>
+  <dl class="roles card-grid">
+    <div class="role-card">
+      <dt>Shooter</dt>
+      <dd>Quem lança os dados. A vez passa em sentido horário quando o shooter perde a rodada (seven-out).</dd>
+    </div>
+    <div class="role-card">
+      <dt>Stickman</dt>
+      <dd>Controla os dados com uma vareta, anuncia os resultados e cuida das apostas do centro da mesa.</dd>
+    </div>
+    <div class="role-card">
+      <dt>Dealers</dt>
+      <dd>São dois, um de cada lado. Pagam e recolhem as apostas.</dd>
+    </div>
+    <div class="role-card">
+      <dt>Boxman</dt>
+      <dd>Supervisiona a mesa e as fichas.</dd>
+    </div>
+  </dl>
+  <p>A mesa é espelhada: os dois lados têm as mesmas áreas de aposta. O centro concentra as apostas de proposição, as mais arriscadas.</p>
+</section>
+
+<section id="rodada" data-reveal>
+  <h2>Como funciona uma rodada</h2>
+  <p>Toda rodada tem duas fases. Quase todas as apostas dependem delas.</p>
+
+  <div class="phase-cards">
+    <article class="phase-card">
+      <h3>1. Come-out roll</h3>
+      <ul>
+        <li><strong>7 ou 11 (natural):</strong> Pass Line ganha na hora. O mesmo shooter faz nova come-out.</li>
+        <li><strong>2, 3 ou 12 (craps):</strong> Pass Line perde na hora. O mesmo shooter faz nova come-out.</li>
+        <li><strong>4, 5, 6, 8, 9 ou 10:</strong> esse número vira o <strong>point</strong>. O dealer marca o número com um disco escrito <em>ON</em>.</li>
+      </ul>
+    </article>
+
+    <article class="phase-card">
+      <h3>2. Fase do point</h3>
+      <p>O shooter lança até sair o point ou um 7. Os outros números não decidem a Pass Line.</p>
+      <ul>
+        <li><strong>Sai o point:</strong> Pass Line ganha. A rodada termina e começa nova come-out.</li>
+        <li><strong>Sai 7 (seven-out):</strong> Pass Line perde. Os dados passam ao próximo shooter.</li>
+      </ul>
+    </article>
+  </div>
+
+  <figure class="flow" data-reveal>
+    <svg viewBox="0 0 760 400" role="img" aria-labelledby="flow-title">
+      <title id="flow-title">Fluxo de uma rodada de craps: come-out roll, point e seven-out</title>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="ah"/>
+        </marker>
+      </defs>
+      <g class="arrows">
+        <path d="M160 200 C 185 200, 185 85, 208 85"/>
+        <path d="M160 200 L 208 200"/>
+        <path d="M160 200 C 185 200, 185 315, 208 315"/>
+        <path d="M380 315 L 418 315"/>
+        <path d="M550 315 C 570 315, 570 245, 588 245"/>
+        <path d="M550 315 C 570 315, 570 355, 588 355"/>
+        <path class="loop-arrow" d="M470 290 C 470 250, 500 250, 500 288"/>
+      </g>
+      <text x="485" y="246" class="note" text-anchor="middle">outro número</text>
+
+      <g class="node step"><rect x="20" y="175" width="140" height="50" rx="10"/>
+        <text x="90" y="196" class="t1">Come-out roll</text><text x="90" y="214" class="t2">1º lançamento</text></g>
+      <g class="node win"><rect x="210" y="60" width="170" height="50" rx="10"/>
+        <text x="295" y="81" class="t1">7 ou 11</text><text x="295" y="99" class="t2">Pass Line ganha</text></g>
+      <g class="node lose"><rect x="210" y="175" width="170" height="50" rx="10"/>
+        <text x="295" y="196" class="t1">2, 3 ou 12</text><text x="295" y="214" class="t2">Pass Line perde</text></g>
+      <g class="node step"><rect x="210" y="290" width="170" height="50" rx="10"/>
+        <text x="295" y="311" class="t1">4, 5, 6, 8, 9 ou 10</text><text x="295" y="329" class="t2">vira o point</text></g>
+      <g class="node plain"><rect x="420" y="290" width="130" height="50" rx="10"/>
+        <text x="485" y="311" class="t1">Lança de novo</text><text x="485" y="329" class="t2">até sair point ou 7</text></g>
+      <g class="node win"><rect x="590" y="220" width="160" height="50" rx="10"/>
+        <text x="670" y="241" class="t1">Sai o point</text><text x="670" y="259" class="t2">Pass Line ganha</text></g>
+      <g class="node lose"><rect x="590" y="330" width="160" height="50" rx="10"/>
+        <text x="670" y="351" class="t1">Sai 7 (seven-out)</text><text x="670" y="369" class="t2">perde e troca o shooter</text></g>
+    </svg>
+    <figcaption>O 7 é o melhor número na come-out e o pior depois que o point está marcado.</figcaption>
+  </figure>
+</section>
+
+<section id="basicas" data-reveal>
+  <h2>Apostas básicas</h2>
+  <p>Estas são as apostas com menor vantagem da casa. Comece por elas.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Aposta</th><th scope="col">Quando fazer</th><th scope="col">Ganha</th><th scope="col">Perde</th><th scope="col">Paga</th><th scope="col">Vantagem da casa</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Pass Line</th><td>Antes da come-out</td><td>7 ou 11 na come-out; depois, o point antes do 7</td><td>2, 3 ou 12 na come-out; depois, 7 antes do point</td><td class="mono">1:1</td><td class="edge edge-low" style="--e:1.41"><span>1,41%</span></td></tr>
+        <tr><th scope="row">Don't Pass</th><td>Antes da come-out</td><td>2 ou 3 na come-out; depois, 7 antes do point</td><td>7 ou 11 na come-out; depois, o point antes do 7</td><td class="mono">1:1 (12 empata)</td><td class="edge edge-low" style="--e:1.36"><span>1,36%</span></td></tr>
+        <tr><th scope="row">Come</th><td>Com o point marcado</td><td colspan="2">Igual à Pass Line, com o próximo lançamento como come-out própria</td><td class="mono">1:1</td><td class="edge edge-low" style="--e:1.41"><span>1,41%</span></td></tr>
+        <tr><th scope="row">Don't Come</th><td>Com o point marcado</td><td colspan="2">Igual à Don't Pass, a partir do próximo lançamento</td><td class="mono">1:1 (12 empata)</td><td class="edge edge-low" style="--e:1.36"><span>1,36%</span></td></tr>
+        <tr><th scope="row">Odds</th><td>Depois que existe um point</td><td colspan="2">Segue a aposta-base que acompanha</td><td>Pagamento justo</td><td class="edge edge-zero" style="--e:0"><span>0%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Odds: a única aposta sem vantagem da casa</h3>
+  <p>Depois do point, coloque fichas extras atrás da sua Pass Line (ou Come). Elas pagam na proporção real de chance:</p>
+  <ul class="payouts">
+    <li><span>Point 4 ou 10</span><strong>2:1</strong></li>
+    <li><span>Point 5 ou 9</span><strong>3:2</strong></li>
+    <li><span>Point 6 ou 8</span><strong>6:5</strong></li>
+  </ul>
+  <p>Quem joga Don't Pass ou Don't Come faz <strong>lay odds</strong>, que pagam o inverso: 1:2, 2:3 e 5:6. O limite de odds varia por cassino, em geral de 3x a 5x a aposta-base.</p>
+  <p>Na Don't Pass você aposta contra o shooter. É permitido, mas alguns jogadores não gostam. O 12 na come-out empata (“bar 12”), e por isso a casa mantém vantagem.</p>
+</section>
+
+<section id="outras" data-reveal>
+  <h2>Outras apostas</h2>
+  <p>Quanto maior o pagamento, maior costuma ser a vantagem da casa. As apostas do centro da mesa são as piores.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Aposta</th><th scope="col">Como funciona</th><th scope="col">Paga</th><th scope="col">Vantagem da casa</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Place 6 ou 8</th><td>Ganha se o número sair antes do 7</td><td class="mono">7:6</td><td class="edge edge-low" style="--e:1.52"><span>1,52%</span></td></tr>
+        <tr><th scope="row">Place 5 ou 9</th><td>Ganha se o número sair antes do 7</td><td class="mono">7:5</td><td class="edge edge-mid" style="--e:4"><span>4,00%</span></td></tr>
+        <tr><th scope="row">Place 4 ou 10</th><td>Ganha se o número sair antes do 7</td><td class="mono">9:5</td><td class="edge edge-mid" style="--e:6.67"><span>6,67%</span></td></tr>
+        <tr><th scope="row">Buy 4 ou 10</th><td>Como Place, mas paga justo menos 5% de comissão. Cai para 1,67% se a comissão for cobrada só no ganho.</td><td class="mono">2:1 − 5%</td><td class="edge edge-mid" style="--e:4.76"><span>4,76%</span></td></tr>
+        <tr><th scope="row">Field</th><td>Um lançamento: ganha com 2, 3, 4, 9, 10, 11 ou 12. Com o 12 pagando 3:1, a vantagem cai para 2,78%.</td><td class="mono">1:1; 2 e 12 pagam 2:1</td><td class="edge edge-mid" style="--e:5.56"><span>5,56%</span></td></tr>
+        <tr><th scope="row">Big 6 / Big 8</th><td>6 (ou 8) antes do 7</td><td class="mono">1:1</td><td class="edge edge-high" style="--e:9.09"><span>9,09%</span></td></tr>
+        <tr><th scope="row">Hard 6 / Hard 8</th><td>Sai 3+3 (ou 4+4) antes do 7 ou da forma “fácil”</td><td class="mono">9:1</td><td class="edge edge-high" style="--e:9.09"><span>9,09%</span></td></tr>
+        <tr><th scope="row">Hard 4 / Hard 10</th><td>Sai 2+2 (ou 5+5) antes do 7 ou da forma “fácil”</td><td class="mono">7:1</td><td class="edge edge-high" style="--e:11.11"><span>11,11%</span></td></tr>
+        <tr><th scope="row">Any Craps</th><td>Um lançamento: 2, 3 ou 12</td><td class="mono">7:1</td><td class="edge edge-high" style="--e:11.11"><span>11,11%</span></td></tr>
+        <tr><th scope="row">Yo (11)</th><td>Um lançamento: 11</td><td class="mono">15:1</td><td class="edge edge-high" style="--e:11.11"><span>11,11%</span></td></tr>
+        <tr><th scope="row">Aces (2) / Boxcars (12)</th><td>Um lançamento: 2 (ou 12)</td><td class="mono">30:1</td><td class="edge edge-high" style="--e:13.89"><span>13,89%</span></td></tr>
+        <tr><th scope="row">Any Seven</th><td>Um lançamento: 7</td><td class="mono">4:1</td><td class="edge edge-high" style="--e:16.67"><span>16,67%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Place no 6 ou 8 é a única aposta desta tabela perto das apostas básicas. Prefira Place 6/8 a Big 6/8: é a mesma aposta, mas paga mais.</p>
+  <p class="aside">Pagamentos podem variar entre cassinos. Confira a mesa antes de apostar.</p>
+</section>
+
+<section id="probabilidades" data-reveal>
+  <h2>Probabilidades das somas</h2>
+  <p>Dois dados têm 36 combinações. O 7 sai de 6 formas, mais que qualquer outra soma. Por isso o 7 decide tantas apostas.</p>
+  <figure class="chart" data-reveal>
+    <div id="chart"></div>
+    <figcaption>Combinações de dois dados de 6 faces para cada soma. Passe o mouse sobre as barras para ver os pares.</figcaption>
+  </figure>
+  <h3>Chance de o point sair antes do 7</h3>
+  <ul class="odds-summary">
+    <li><strong>Point 6 ou 8:</strong> 5 formas contra 6, cerca de 45%</li>
+    <li><strong>Point 5 ou 9:</strong> 4 formas contra 6, 40%</li>
+    <li><strong>Point 4 ou 10:</strong> 3 formas contra 6, cerca de 33%</li>
+  </ul>
+  <p>Essas proporções explicam os pagamentos da Odds (6:5, 3:2 e 2:1).</p>
+</section>
+
+<section id="estrategia" data-reveal>
+  <h2>Etiqueta e estratégia para iniciantes</h2>
+  <h3>Na mesa</h3>
+  <ul>
+    <li>Compre fichas entre os lançamentos. Coloque o dinheiro na mesa; o dealer não pega da sua mão.</li>
+    <li>Ao lançar, use <strong>uma mão só</strong> e faça os dados baterem na parede do fundo.</li>
+    <li>Mantenha as mãos fora da mesa quando os dados estão no ar.</li>
+    <li>Coloque você mesmo as apostas de linha (Pass, Don't Pass, Come, Field, Odds). Peça ao dealer as Place e ao stickman as do centro.</li>
+    <li>Evite dizer “sete” em voz alta durante a fase do point. É superstição, mas a mesa leva a sério.</li>
+    <li>Gorjeta comum: apostar uma ficha “para os dealers” ou dar gorjeta ao sair.</li>
+  </ul>
+  <h3>Estratégia simples</h3>
+  <ol class="steps">
+    <li>Aposte na <strong>Pass Line</strong> (ou Don't Pass) antes da come-out.</li>
+    <li>Quando o point for marcado, coloque o máximo de <strong>Odds</strong> que o orçamento permitir.</li>
+    <li>Se quiser mais ação, use <strong>Come</strong> com Odds, ou <strong>Place 6 e 8</strong>.</li>
+    <li>Evite Hardways, Any Seven, Yo, Horn e as demais apostas do centro.</li>
+  </ol>
+  <p>Nenhuma estratégia vence a vantagem da casa no longo prazo. A estratégia acima só reduz a perda esperada por aposta.</p>
+</section>
+
+<section id="glossario" data-reveal>
+  <h2>Glossário</h2>
+  <dl class="glossary">
+    <div class="glossary-item"><dt>Come-out roll</dt><dd>Primeiro lançamento de uma rodada, sem point marcado.</dd></div>
+    <div class="glossary-item"><dt>Point</dt><dd>Número (4, 5, 6, 8, 9 ou 10) definido na come-out.</dd></div>
+    <div class="glossary-item"><dt>Natural</dt><dd>7 ou 11 na come-out.</dd></div>
+    <div class="glossary-item"><dt>Craps</dt><dd>2, 3 ou 12 na come-out.</dd></div>
+    <div class="glossary-item"><dt>Seven-out</dt><dd>Sair 7 depois do point. Encerra a vez do shooter.</dd></div>
+    <div class="glossary-item"><dt>Hard e easy</dt><dd>Hard é um par igual (3+3). Easy é outra combinação da mesma soma (4+2).</dd></div>
+    <div class="glossary-item"><dt>Right e wrong bettor</dt><dd>Quem aposta com o shooter (Pass) e quem aposta contra ele (Don't Pass).</dd></div>
+    <div class="glossary-item"><dt>Odds e lay odds</dt><dd>Aposta extra sem vantagem da casa, a favor ou contra o point.</dd></div>
+    <div class="glossary-item"><dt>Yo</dt><dd>O número 11. O nome evita confusão com “seven”.</dd></div>
+    <div class="glossary-item"><dt>Snake eyes e boxcars</dt><dd>Soma 2 e soma 12.</dd></div>
+    <div class="glossary-item"><dt>Vantagem da casa</dt><dd>Percentual médio que o cassino ganha por aposta no longo prazo.</dd></div>
+  </dl>
+</section>
+
+<section id="responsavel" class="responsible" data-reveal>
+  <h2>Jogo responsável</h2>
+  <ul>
+    <li>Defina antes quanto pode perder e pare ao atingir esse valor.</li>
+    <li>Trate o gasto como custo de diversão, não como fonte de renda.</li>
+    <li>Não tente recuperar perdas aumentando as apostas.</li>
+    <li>No Brasil, cassinos presenciais seguem restritos por lei. Confira a legislação do local onde for jogar.</li>
+    <li>Se o jogo deixar de ser diversão, procure ajuda: Jogadores Anônimos ou CVV (188).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Guia de estudo. O simulador usa números aleatórios e não envolve dinheiro.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
